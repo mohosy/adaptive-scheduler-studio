@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adaptive Scheduler Studio</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="controls">
+        <p class="eyebrow">Systems Performance</p>
+        <h1>Adaptive Scheduler Studio</h1>
+        <p class="desc">Compare FCFS, Shortest Job First, and Round Robin with interactive CPU scheduling timelines.</p>
+
+        <div class="card">
+          <h2>Workload</h2>
+          <label>Process Count
+            <input id="countInput" type="range" min="4" max="18" step="1" value="9" />
+            <span id="countValue">9</span>
+          </label>
+          <label>Quantum (RR)
+            <input id="quantumInput" type="range" min="1" max="8" step="1" value="3" />
+            <span id="quantumValue">3</span>
+          </label>
+          <button id="generateBtn">Generate Workload</button>
+        </div>
+
+        <div class="card">
+          <h2>Algorithm</h2>
+          <select id="algoSelect">
+            <option value="fcfs">First Come First Served</option>
+            <option value="sjf">Shortest Job First</option>
+            <option value="rr">Round Robin</option>
+          </select>
+          <button id="runBtn">Run Schedule</button>
+        </div>
+
+        <div class="card metrics">
+          <h2>Metrics</h2>
+          <p>Average Wait: <strong id="avgWait">0</strong></p>
+          <p>Average Turnaround: <strong id="avgTurn">0</strong></p>
+          <p>CPU Utilization: <strong id="util">0%</strong></p>
+        </div>
+      </section>
+
+      <section class="right">
+        <article class="card">
+          <h2>Processes</h2>
+          <div id="processTable" class="table"></div>
+        </article>
+        <article class="card">
+          <h2>Gantt Timeline</h2>
+          <canvas id="gantt" width="960" height="300"></canvas>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
